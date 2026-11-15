@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradia: Matriz Curricular & Painel Administrativo</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Vis.js Network CDN -->
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 0. Top System Bar (Role Switcher & Mode Navigation)      -->
+  <!-- ======================================================== -->
+  <div class="role-switcher-bar">
+    <div class="role-badge-group">
+      <span class="role-badge-tag" id="currentRoleBadge">Admin Geral</span>
+      <span style="color: var(--text-dim);">|</span>
+      <span style="font-weight: 600; color: #e2e8f0;" id="userDisplayName">Prof. Administrador Geral</span>
+    </div>
+
+    <!-- Quick Role Switcher -->
+    <div class="role-quick-select">
+      <label for="roleSelector">Simular Papel (RBAC):</label>
+      <select id="roleSelector">
+        <option value="aluno" selected>🎓 Aluno (Graduação - Ciência da Computação)</option>
+        <option value="admin">⚙️ 1. Administrador do Sistema (Global)</option>
+        <option value="reitor">🏛️ 2. Reitor (Escopo: Campus I)</option>
+        <option value="diretor">🏢 3. Diretor de Centro (Escopo: Centro de Informática)</option>
+        <option value="coordenador">📚 4. Coordenador de Curso (Escopo: Ciência da Computação)</option>
+      </select>
+    </div>
+
+    <div class="mode-toggle-group">
+      <button class="btn-toggle-mode active" id="btnModeStudent" title="Visualização e Progresso do Aluno">
+        🎓 Visão Aluno
+      </button>
+      <button class="btn-toggle-mode" id="btnModeAdmin" title="Painel Administrativo e Edição da Matriz">
+        🛠️ Painel Admin / Editor
+      </button>
+      <button class="btn-toggle-mode" id="btnOpenLoginModal" title="Simular Tela de Login">
+        🔑 Login Mock
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 1. Selection Cascade Navigation Bar                     -->
+  <!-- ======================================================== -->
+  <header class="top-nav">
+    <div class="brand-title">
+      <div class="logo-icon">🎓</div>
+      <span>Gradia</span>
+    </div>
+
+    <div class="cascading-selectors">
+      <!-- Step 1: Campus -->
+      <div class="select-group">
+        <label for="campusSelect">1. Campus</label>
+        <select id="campusSelect">
+          <option value="" disabled selected>Selecione o Campus...</option>
+        </select>
+        <div id="campusLockInfo" class="scope-lock-indicator" style="display: none;">🔒 Bloqueado ao seu Campus</div>
+      </div>
+
+      <!-- Step 2: Center -->
+      <div class="select-group">
+        <label for="centerSelect">2. Centro</label>
+        <select id="centerSelect" disabled>
+          <option value="" disabled selected>Selecione o Centro...</option>
+        </select>
+        <div id="centerLockInfo" class="scope-lock-indicator" style="display: none;">🔒 Bloqueado ao seu Centro</div>
+      </div>
+
+      <!-- Step 3: Course -->
+      <div class="select-group">
+        <label for="courseSelect">3. Curso</label>
+        <select id="courseSelect" disabled>
+          <option value="" disabled selected>Selecione o Curso...</option>
+        </select>
+        <div id="courseLockInfo" class="scope-lock-indicator" style="display: none;">🔒 Bloqueado ao seu Curso</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 2. Course Statistics Header (Aluno: Interativo)         -->
+  <!-- ======================================================== -->
+  <section class="dashboard-header" id="dashboardHeader" style="display: none;">
+    <div class="course-title-group">
+      <h2 id="displayCourseName">Nome do Curso</h2>
+      <p id="displayCourseSub">Campus • Centro • Bacharelado</p>
+    </div>
+
+    <div class="stats-container">
+      <div class="progress-bar-container">
+        <div class="progress-info">
+          <span>Progresso do Aluno</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Concluídas</span>
+        <span class="stat-value"><span id="completedSubjectsCount">0</span> / <span id="totalSubjectsCount">0</span></span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Carga Horária</span>
+        <span class="stat-value"><span id="completedCredits">0</span>h / <span id="totalCredits">0</span>h</span>
+      </div>
+
+      <div class="stat-box">
+        <button id="resetProgressBtn" class="ctrl-btn" style="padding: 5px 8px; font-size: 0.72rem;">
+          🔄 Limpar Progresso
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 2.1 Admin Header Action Bar (Modo Editor Exclusivo)     -->
+  <!-- ======================================================== -->
+  <section class="admin-action-bar" id="adminActionBar" style="display: none;">
+    <div class="admin-bar-left">
+      <span class="badge-editor-mode">
+        <span>✏️ Modo Editor Visual</span>
+      </span>
+      <span style="font-size: 0.75rem; color: var(--text-muted);">
+        Edite a matriz curricular: adicione matérias, arraste dependências e gerencie o currículo.
+      </span>
+    </div>
+
+    <div class="admin-bar-right">
+      <button class="ctrl-btn btn-primary" id="btnOpenAddSubjectModal">
+        ➕ Adicionar Matéria
+      </button>
+      <button class="ctrl-btn" id="btnToggleConnectMode">
+        🔗 Conectar Matérias
+      </button>
+      <button class="ctrl-btn" id="btnOpenExportModal">
+        📤 Exportar RDF Turtle (.ttl)
+      </button>
+      <button class="ctrl-btn" id="btnOpenImportModal">
+        📥 Importar (.ttl)
+      </button>
+      <button class="ctrl-btn btn-success" id="btnSaveCourse">
+        💾 Salvar Alterações
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 3. Main Workspace & Admin Sidebar Split                  -->
+  <!-- ======================================================== -->
+  <div class="app-workspace">
+
+    <!-- Admin Sidebar Navigation (Visible only in Admin Mode) -->
+    <aside class="admin-sidebar" id="adminSidebar" style="display: none;">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Menu Administrativo</div>
+        <button class="sidebar-nav-btn active" id="sideNavEditor">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          Editor de Matriz Visual
+        </button>
+        <button class="sidebar-nav-btn" id="sideNavEntities">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          Gestão de Entidades
+        </button>
+        <button class="sidebar-nav-btn" id="sideNavSemantic">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7zm4 4h8m-8 4h5"/></svg>
+          Ontologia RDF / Turtle
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Escopo & Permissões</div>
+        <div class="scope-info-card">
+          <span class="label">Papel Ativo</span>
+          <span class="value" id="scopeRoleName">Administrador Geral</span>
+          
+          <span class="label" style="margin-top: 4px;">Permissão de Criação</span>
+          <span class="value" id="scopeCreatePerm" style="color: #34d399;">Todos os Cursos / Centros</span>
+
+          <span class="label" style="margin-top: 4px;">Acesso ao Grafo</span>
+          <span class="value" style="color: #60a5fa;">Edição Completa</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section" style="margin-top: auto;">
+        <div class="sidebar-section-title">Preferências do Editor</div>
+        <button class="sidebar-nav-btn" id="btnToggleGrid">
+          <span>📐 Grade do Fundo (Grid)</span>
+        </button>
+        <button class="sidebar-nav-btn" id="btnSnapGrid">
+          <span>🧲 Encaixar Nós (Snap-to-Grid)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Visual Canvas Area -->
+    <main class="visualization-area" id="visualArea">
+      <!-- Circular Dependency Banner -->
+      <div id="circularWarningBanner" class="circular-warning-banner">
+        ⚠️ ATENÇÃO: Dependência circular detectada! Matérias não podem depender uma da outra ciclicamente.
+      </div>
+
+      <!-- Aluno Guidance Tip (Removable Pop-up, shown only in Visão Aluno) -->
+      <div id="periodGuidance" class="period-guidance" style="display: none;">
+        <span>💡 <strong>Visão Aluno</strong>: Clique nas disciplinas para marcar como concluídas (verde) e acompanhar seu progresso!</span>
+        <button class="close-tip-btn" id="btnClosePeriodTip" title="Fechar dica">&times;</button>
+      </div>
+
+      <div id="network-canvas"></div>
+
+      <!-- Empty State -->
+      <div id="emptyPlaceholder" class="empty-state">
+        <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" />
+        </svg>
+        <h3>Selecione um curso para visualizar a matriz curricular</h3>
+        <p>Utilize os seletores no cabeçalho ou o seletor rápido de papel.</p>
+      </div>
+
+      <!-- Graph Color Legend -->
+      <div class="floating-legend" id="graphLegend" style="display: none;">
+        <div class="legend-title">Legenda de Cores</div>
+        <div class="legend-items">
+          <div class="legend-item">
+            <div class="legend-color-dot dot-blue"></div>
+            <span><strong>Disponível (Azul)</strong>: Pré-requisitos cumpridos</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color-dot dot-green"></div>
+            <span><strong>Concluída (Verde)</strong>: Cursada / Concluída</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color-dot dot-red"></div>
+            <span><strong>Pendente (Vermelho)</strong>: Pré-requisitos pendentes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graph Controls -->
+      <div class="floating-controls" id="graphControls" style="display: none;">
+        <button class="ctrl-btn" id="btnFit" title="Enquadrar Visão Geral">🔍 Ajustar</button>
+        <button class="ctrl-btn" id="btnZoomIn" title="Aproximar">➕</button>
+        <button class="ctrl-btn" id="btnZoomOut" title="Afastar">➖</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 4. MODALS & DIALOGS                                      -->
+  <!-- ======================================================== -->
+
+  <!-- 4.1 Mock Login Screen Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3>🔐 Autenticação Institucional (Mock)</h3>
+        <button class="modal-close-btn" data-close="loginModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.8rem;">
+          Ambiente de simulação de login de docentes, gestores acadêmicos e administradores.
+        </p>
+
+        <div class="form-group">
+          <label>Matrícula / E-mail Institucional</label>
+          <input type="text" id="loginInputUser" value="admin@ufpb.br" placeholder="matricula@ufpb.br">
+        </div>
+
+        <div class="form-group">
+          <label>Senha de Acesso</label>
+          <input type="password" id="loginInputPass" value="••••••••" placeholder="Sua senha">
+        </div>
+
+        <div class="form-group">
+          <label>Entrar simulando como:</label>
+          <select id="loginSelectRole">
+            <option value="aluno">🎓 Aluno (Ciência da Computação)</option>
+            <option value="admin">⚙️ 1. Administrador do Sistema (Global)</option>
+            <option value="reitor">🏛️ 2. Reitor (Campus I)</option>
+            <option value="diretor">🏢 3. Diretor de Centro (CI)</option>
+            <option value="coordenador">📚 4. Coordenador (Ciência da Computação)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn" data-close="loginModal">Cancelar</button>
+        <button class="ctrl-btn btn-primary" id="btnConfirmLogin">Entrar no Sistema</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 Subject Add/Edit Modal -->
+  <div class="modal-backdrop" id="subjectModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="subjectModalTitle">➕ Adicionar Disciplina</h3>
+        <button class="modal-close-btn" data-close="subjectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editSubjectOriginalId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código da Disciplina</label>
+            <input type="text" id="subjInputCode" placeholder="Ex: COMP0123" required>
+            <span class="field-help">Identificador único (RDF Subject URI)</span>
+          </div>
+          <div class="form-group">
+            <label>Período / Semestre</label>
+            <input type="number" id="subjInputPeriod" min="1" max="12" value="1" required>
+            <span class="field-help">Nível na árvore hierárquica</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nome da Disciplina</label>
+          <input type="text" id="subjInputName" placeholder="Ex: Algoritmos e Grafos Avançados" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Créditos</label>
+            <input type="number" id="subjInputCredits" min="1" max="16" value="4">
+          </div>
+          <div class="form-group">
+            <label>Carga Horária (Horas)</label>
+            <input type="number" id="subjInputWorkload" min="15" max="240" step="15" value="60">
+          </div>
+        </div>
+
+        <!-- Prerequisites Selection -->
+        <div class="form-group">
+          <label>Matérias Necessárias Antes (Pré-requisitos)</label>
+          <span class="field-help">O aluno precisará cursar estas disciplinas antes desta:</span>
+          <div class="multi-select-box" id="prereqMultiSelectContainer"></div>
+        </div>
+
+        <!-- Co-requisites Selection -->
+        <div class="form-group">
+          <label>Matérias Simultâneas (Co-requisitos - Opcional)</label>
+          <span class="field-help">Disciplinas recomendadas para cursar em conjunto:</span>
+          <div class="multi-select-box" id="coreqMultiSelectContainer"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn btn-danger" id="btnDeleteSubject" style="margin-right: auto; display: none;">
+          🗑️ Excluir Matéria
+        </button>
+        <button class="ctrl-btn" data-close="subjectModal">Cancelar</button>
+        <button class="ctrl-btn btn-success" id="btnSaveSubjectModal">Salvar Disciplina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.3 Turtle (.ttl) Export Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3>📤 Exportar Ontologia RDF Turtle (.ttl)</h3>
+        <button class="modal-close-btn" data-close="exportModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.8rem;">
+          Este arquivo no formato padrão W3C Turtle contém toda a semântica de disciplinas, créditos e arcos de dependências.
+        </p>
+
+        <div class="form-group">
+          <label>Pré-visualização do RDF Turtle gerado:</label>
+          <div class="code-preview-block" id="exportTtlPreview"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn" id="btnCopyTtl">📋 Copiar Texto</button>
+        <button class="ctrl-btn" data-close="exportModal">Fechar</button>
+        <button class="ctrl-btn btn-primary" id="btnDownloadTtl">💾 Baixar Arquivo .ttl</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.4 Turtle (.ttl) Import Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3>📥 Importar Matriz via RDF Turtle (.ttl)</h3>
+        <button class="modal-close-btn" data-close="importModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.8rem;">
+          Selecione ou arraste um arquivo <code>.ttl</code> estruturado com o vocabulário da matriz curricular.
+        </p>
+
+        <div class="dropzone-area" id="dropzoneTtl">
+          <div class="dropzone-icon">📄</div>
+          <p style="font-weight: 600; font-size: 0.85rem;">Clique para selecionar ou arraste o arquivo .ttl aqui</p>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Padrão W3C Turtle RDF (@prefix : &lt;http://example.org/curriculum#&gt;)</span>
+          <input type="file" id="fileInputTtl" accept=".ttl,.txt" style="display: none;">
+        </div>
+
+        <div id="importPreviewContainer" style="display: none;" class="preview-summary-card">
+          <span style="font-weight: 700; color: #38bdf8;">Resumo da Matriz Detectada:</span>
+          <div class="preview-summary-grid">
+            <div class="preview-stat">
+              <span style="font-size: 0.7rem; color: var(--text-dim);">Disciplinas</span>
+              <span class="num" id="importParsedSubjectsCount">0</span>
+            </div>
+            <div class="preview-stat">
+              <span style="font-size: 0.7rem; color: var(--text-dim);">Pré-requisitos</span>
+              <span class="num" id="importParsedPrereqsCount">0</span>
+            </div>
+            <div class="preview-stat">
+              <span style="font-size: 0.7rem; color: var(--text-dim);">Total Créditos</span>
+              <span class="num" id="importParsedCreditsCount">0</span>
+            </div>
+          </div>
+          <div style="margin-top: 8px;">
+            <label style="font-size: 0.7rem; font-weight: 700; color: var(--text-dim);">Amostra das triplas lidas:</label>
+            <div class="code-preview-block" id="importRawPreview" style="max-height: 100px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn" data-close="importModal">Cancelar</button>
+        <button class="ctrl-btn btn-success" id="btnConfirmImport" disabled>Confirmar e Aplicar Importação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.5 System Admin: Create Campus/Center/Course Modal -->
+  <div class="modal-backdrop" id="createEntityModal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>🏛️ Criar Nova Entidade Acadêmica</h3>
+        <button class="modal-close-btn" data-close="createEntityModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Tipo de Entidade</label>
+          <select id="newEntityType">
+            <option value="campus">Campus Universitário</option>
+            <option value="center">Centro Acadêmico</option>
+            <option value="course">Novo Curso de Graduação</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="parentCampusGroup" style="display: none;">
+          <label>Campus de Destino</label>
+          <select id="parentCampusSelect"></select>
+        </div>
+
+        <div class="form-group" id="parentCenterGroup" style="display: none;">
+          <label>Centro de Destino</label>
+          <select id="parentCenterSelect"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Nome da Entidade</label>
+          <input type="text" id="newEntityName" placeholder="Ex: Campus V - Alto Sertão" required>
+        </div>
+
+        <div class="form-group" id="courseDescGroup" style="display: none;">
+          <label>Descrição do Curso</label>
+          <input type="text" id="newEntityDesc" placeholder="Bacharelado em Inteligência Artificial">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="ctrl-btn" data-close="createEntityModal">Cancelar</button>
+        <button class="ctrl-btn btn-primary" id="btnConfirmCreateEntity">Criar Entidade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="toastNotification" class="toast-center">Notificação</div>
+
+  <!-- Modular App Script -->
+  <script type="module">
+    import { initApp } from './js/main.js';
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
