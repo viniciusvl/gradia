@@ -27,6 +27,8 @@ Para consultar a grade curricular, o aluno da UFPB precisa abrir o PPC (Projeto 
 | UFPB (SIGAA) | Mantém os dados oficiais dos cursos | Fonte documental (PPCs) |
 | Professora da disciplina | Avaliar e orientar o projeto | Sugestões registradas em [mudanças](../processo/mudancas.md) |
 
+**Detalhamento:** para a descrição completa de cada perfil de usuário, objetivos, frequência de uso e nível técnico, consulte [Descrição detalhada dos usuários](09-descricao-usuarios.md).
+
 ## 1.4 Escopo
 **Incluído:** visualização da grade em grafo com pré-requisitos; marcação de disciplinas concluídas e resumo de progresso; progresso salvo no navegador, sem cadastro; download do fluxograma como imagem; login de gestores; edição da grade por administradores (qualquer curso) e coordenadores (próprio curso); gestão de contas de gestores.  
 **Excluído:** matrícula em disciplinas; integração automática com o SIGAA; cadastro de alunos; envio do PPC pelo aluno para gerar o grafo automaticamente (sugestão em análise, ver MUD-001).
