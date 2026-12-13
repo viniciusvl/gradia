@@ -20,6 +20,7 @@ O Gradia é uma plataforma web em que o aluno vê a grade do curso como um grafo
 | [6. Interfaces e protótipos](docs/06-interfaces.md) | Telas do protótipo e lacunas |
 | [7. Validação](docs/07-validacao.md) | Plano e resultados |
 | [8. Rastreabilidade](docs/08-rastreabilidade.md) | Matriz e inspeção de consistência |
+| [9. Descrição detalhada dos usuários](docs/09-descricao-usuarios.md) | Perfis de usuário, necessidades e nível técnico |
 
 ## Processo
 
