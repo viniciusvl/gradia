@@ -15,10 +15,11 @@ Protótipo navegável em HTML, CSS e JavaScript, com dados fictícios: [`prototi
 </p>
 
 ## Diretrizes
-- **Cores do grafo:** verde = disciplina concluída; azul = disponível (pré-requisitos cumpridos); vermelho = bloqueada (falta pré-requisito). A legenda fica sempre visível na tela.
+- **Identidade visual:** o protótipo segue a paleta do Gradia (Azul Gradia `#2B5488`, Azul Profundo `#254B78`, Tijolo `#874233`, Azul Claro `#BBCCE6`, Verde Suave `#C0DBB0`, Névoa `#F8F8F8`), com Montserrat nos títulos e Open Sans no texto. O símbolo da logo aparece no cabeçalho.
+- **Cores do grafo:** Verde Suave = disciplina concluída; Azul Claro com borda Azul Gradia = disponível (pré-requisitos cumpridos); branco com borda tracejada Tijolo = bloqueada (falta pré-requisito). As setas de pré-requisito são Tijolo. A legenda fica sempre visível na tela.
 - **Dispositivos:** a interface deve funcionar do celular ao monitor (RNF-001).
 - **Uso sem treinamento:** textos legíveis, botões com rótulo claro e progresso visível no topo da tela (RNF-003).
-- **Acessibilidade:** a cor não pode ser o único indicador de estado; [a definir: ícone ou texto junto da cor].
+- **Acessibilidade:** a cor não é o único indicador de estado: cada disciplina tem um ícone (✅ concluída, 📖 disponível, ⏳ bloqueada) e a bloqueada também tem borda tracejada.
 - **Privacidade:** o aluno não informa dados pessoais; o progresso fica no navegador dele (RF-008).
 
 ## Lacunas e divergências

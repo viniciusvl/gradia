@@ -1,5 +1,5 @@
 import { INITIAL_UNIVERSITY_DATA, RBAC_ROLES } from './data/mockData.js';
-import { getNodeVisualProps, detectCircularDependencies } from './graph/graphConfig.js';
+import { getNodeVisualProps, detectCircularDependencies, BRAND } from './graph/graphConfig.js';
 import { generateCourseTurtleRdf, parseTurtleString } from './modules/rdfTurtle.js';
 import { showToast, openModal, closeModal } from './modules/uiHelpers.js';
 
@@ -334,27 +334,32 @@ function updateVisGraphNodes() {
   visNodesDataSet.update(updatedNodes);
 }
 
+// O vis-network só aceita um idioma próprio se ele vier nas opções de criação do grafo
+const VIS_LOCALE_OPTIONS = {
+  locale: 'pt-br',
+  locales: {
+    'pt-br': {
+      edit: 'Editar',
+      del: 'Excluir Selecionado',
+      back: 'Voltar',
+      close: 'Fechar',
+      addNode: 'Adicionar Matéria',
+      addEdge: 'Adicionar Dependência (Seta)',
+      editNode: 'Editar Matéria',
+      editEdge: 'Editar Dependência',
+      addDescription: 'Clique em um espaço vazio para criar uma nova matéria.',
+      edgeDescription: 'Clique e arraste de uma matéria para outra para criar um pré-requisito.',
+      editEdgeDescription: 'Arraste os pontos finais para reconectar a dependência.',
+      createEdgeError: 'Não é possível conectar dependências desta forma.',
+      deleteClusterError: 'Grupos não podem ser excluídos.',
+      editClusterError: 'Grupos não podem ser editados.'
+    }
+  }
+};
+
 function configureNetworkInteractions() {
   if (!networkInstance) return;
   networkInstance.setOptions({
-    locale: 'pt-br',
-    locales: {
-      'pt-br': {
-        edit: 'Editar',
-        del: 'Excluir Selecionado',
-        back: 'Voltar',
-        addNode: 'Adicionar Matéria',
-        addEdge: 'Adicionar Dependência (Seta)',
-        editNode: 'Editar Matéria',
-        editEdge: 'Editar Dependência',
-        addDescription: 'Clique em um espaço vazio para criar uma nova matéria.',
-        edgeDescription: 'Clique e arraste de uma matéria para outra para criar um pré-requisito.',
-        editEdgeDescription: 'Arraste os pontos finais para reconectar a dependência.',
-        createEdgeError: 'Não é possível conectar dependências desta forma.',
-        deleteClusterError: 'Grupos não podem ser excluídos.',
-        editClusterError: 'Grupos não podem ser editados.'
-      }
-    },
     interaction: {
       dragNodes: true,
       dragView: true,
@@ -409,7 +414,7 @@ function configureNetworkInteractions() {
         }
 
         edgeData.arrows = { to: { enabled: true, type: "arrow" } };
-        edgeData.color = { color: "#64748b", highlight: "#38bdf8" };
+        edgeData.color = { color: BRAND.tijolo, highlight: BRAND.azul };
         callback(edgeData);
 
         const hasCycle = detectCircularDependencies(currentSelectedCourse);
@@ -474,7 +479,7 @@ function loadCourseCurriculum(course) {
           from: preId,
           to: subj.id,
           arrows: { to: { enabled: true, scaleFactor: 1, type: "arrow" } },
-          color: { color: "#64748b", highlight: "#38bdf8", hover: "#94a3b8" },
+          color: { color: BRAND.tijolo, highlight: BRAND.azul, hover: BRAND.profundo },
           smooth: { type: "cubicBezier", forceDirection: "horizontal", roundness: 0.5 },
           width: 2
         });
@@ -489,6 +494,7 @@ function loadCourseCurriculum(course) {
   const data = { nodes: visNodesDataSet, edges: visEdgesDataSet };
 
   const options = {
+    ...VIS_LOCALE_OPTIONS,
     autoResize: true,
     height: '100%',
     width: '100%',

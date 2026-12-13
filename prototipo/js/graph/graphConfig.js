@@ -1,22 +1,41 @@
 /**
  * Visual styling and nodes configuration for Vis.js
  */
+// Paleta da identidade visual Gradia
+export const BRAND = {
+  azul: "#2B5488",
+  profundo: "#254B78",
+  tijolo: "#874233",
+  claro: "#BBCCE6",
+  verde: "#C0DBB0",
+  verdeBorda: "#5E8F4F",
+  tinta: "#1F2937",
+  cinza: "#6B7280"
+};
+
 export function getNodeVisualProps(subject, state) {
-  let bgColor = "#1d4ed8"; // Azul (Disponível)
-  let borderColor = "#60a5fa";
+  // Disponível: Azul Claro com borda Azul Gradia
+  let bgColor = BRAND.claro;
+  let borderColor = BRAND.azul;
+  let textColor = BRAND.tinta;
+  let dashes = false;
   let statusIcon = "📖 ";
 
   if (state === "GREEN") {
-    bgColor = "#047857"; // Verde (Concluída)
-    borderColor = "#34d399";
+    // Concluída: Verde Suave
+    bgColor = BRAND.verde;
+    borderColor = BRAND.verdeBorda;
     statusIcon = "✅ ";
   } else if (state === "RED") {
-    bgColor = "#b91c1c"; // Vermelho (Pendente)
-    borderColor = "#f87171";
+    // Bloqueada: branco com borda tracejada em Tijolo
+    bgColor = "#FFFFFF";
+    borderColor = BRAND.tijolo;
+    textColor = BRAND.cinza;
+    dashes = [6, 4];
     statusIcon = "⏳ ";
   }
 
-  const formattedLabel = `${statusIcon}${subject.name}\n${subject.period}º Período • ${subject.credits} cr • ${subject.workload}h`;
+  const formattedLabel = `${statusIcon}<b>${subject.name}</b>\n${subject.period}º Período • ${subject.credits} cr • ${subject.workload}h`;
 
   return {
     id: subject.id,
@@ -24,26 +43,27 @@ export function getNodeVisualProps(subject, state) {
     level: subject.period,
     shape: "box",
     margin: { top: 12, right: 16, bottom: 12, left: 16 },
+    shapeProperties: { borderRadius: 10, borderDashes: dashes },
     color: {
       background: bgColor,
       border: borderColor,
-      highlight: { background: bgColor, border: "#ffffff" },
-      hover: { background: bgColor, border: "#ffffff" }
+      highlight: { background: bgColor, border: BRAND.profundo },
+      hover: { background: bgColor, border: BRAND.profundo }
     },
     font: {
-      color: "#ffffff",
+      color: textColor,
       size: 13,
-      face: "Plus Jakarta Sans, sans-serif",
-      multi: true,
-      bold: { color: "#ffffff" }
+      face: "Open Sans, Arial, sans-serif",
+      multi: "html",
+      bold: { color: state === "RED" ? BRAND.cinza : BRAND.profundo, face: "Montserrat, Arial, sans-serif" }
     },
     borderWidth: 2,
     shadow: {
       enabled: true,
-      color: "rgba(0,0,0,0.6)",
-      size: 8,
-      x: 2,
-      y: 3
+      color: "rgba(37,75,120,0.15)",
+      size: 6,
+      x: 0,
+      y: 2
     }
   };
 }

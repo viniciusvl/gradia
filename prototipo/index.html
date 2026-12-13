@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gradia: Matriz Curricular & Painel Administrativo</title>
-  
-  <!-- Fonts -->
+  <title>Gradia – UFPB: a grade curricular do seu curso em forma de grafo</title>
+  <link rel="icon" type="image/png" href="assets/logo-simbolo.png">
+
+  <!-- Fonts (identidade visual: Montserrat nos títulos, Open Sans no texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Vis.js Network CDN -->
   <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
@@ -24,8 +25,8 @@
   <div class="role-switcher-bar">
     <div class="role-badge-group">
       <span class="role-badge-tag" id="currentRoleBadge">Admin Geral</span>
-      <span style="color: var(--text-dim);">|</span>
-      <span style="font-weight: 600; color: #e2e8f0;" id="userDisplayName">Prof. Administrador Geral</span>
+      <span class="divider">|</span>
+      <span class="user-name" id="userDisplayName">Prof. Administrador Geral</span>
     </div>
 
     <!-- Quick Role Switcher -->
@@ -58,8 +59,9 @@
   <!-- ======================================================== -->
   <header class="top-nav">
     <div class="brand-title">
-      <div class="logo-icon">🎓</div>
-      <span>Gradia</span>
+      <img class="brand-logo" src="assets/logo-simbolo.png" alt="">
+      <span class="brand-name">Gradia</span>
+      <span class="brand-tagline">Veja o caminho<br>do seu curso</span>
     </div>
 
     <div class="cascading-selectors">
@@ -123,7 +125,7 @@
       </div>
 
       <div class="stat-box">
-        <button id="resetProgressBtn" class="ctrl-btn" style="padding: 5px 8px; font-size: 0.72rem;">
+        <button id="resetProgressBtn" class="ctrl-btn btn-compact">
           🔄 Limpar Progresso
         </button>
       </div>
@@ -192,10 +194,10 @@
           <span class="value" id="scopeRoleName">Administrador Geral</span>
           
           <span class="label" style="margin-top: 4px;">Permissão de Criação</span>
-          <span class="value" id="scopeCreatePerm" style="color: #34d399;">Todos os Cursos / Centros</span>
+          <span class="value value-ok" id="scopeCreatePerm">Todos os Cursos / Centros</span>
 
           <span class="label" style="margin-top: 4px;">Acesso ao Grafo</span>
-          <span class="value" style="color: #60a5fa;">Edição Completa</span>
+          <span class="value value-info">Edição Completa</span>
         </div>
       </div>
 
@@ -219,7 +221,7 @@
 
       <!-- Aluno Guidance Tip (Removable Pop-up, shown only in Visão Aluno) -->
       <div id="periodGuidance" class="period-guidance" style="display: none;">
-        <span>💡 <strong>Visão Aluno</strong>: Clique nas disciplinas para marcar como concluídas (verde) e acompanhar seu progresso!</span>
+        <span>💡 <strong>Visão Aluno</strong>: Clique nas disciplinas para marcá-las como concluídas e acompanhar seu progresso.</span>
         <button class="close-tip-btn" id="btnClosePeriodTip" title="Fechar dica">&times;</button>
       </div>
 
@@ -236,19 +238,23 @@
 
       <!-- Graph Color Legend -->
       <div class="floating-legend" id="graphLegend" style="display: none;">
-        <div class="legend-title">Legenda de Cores</div>
+        <div class="legend-title">Legenda</div>
         <div class="legend-items">
           <div class="legend-item">
-            <div class="legend-color-dot dot-blue"></div>
-            <span><strong>Disponível (Azul)</strong>: Pré-requisitos cumpridos</span>
+            <div class="legend-color-dot dot-green"></div>
+            <span><strong>✅ Concluída</strong>: já cursada</span>
           </div>
           <div class="legend-item">
-            <div class="legend-color-dot dot-green"></div>
-            <span><strong>Concluída (Verde)</strong>: Cursada / Concluída</span>
+            <div class="legend-color-dot dot-blue"></div>
+            <span><strong>📖 Disponível</strong>: pré-requisitos cumpridos</span>
           </div>
           <div class="legend-item">
             <div class="legend-color-dot dot-red"></div>
-            <span><strong>Pendente (Vermelho)</strong>: Pré-requisitos pendentes</span>
+            <span><strong>⏳ Bloqueada</strong>: falta pré-requisito</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-arrow"></div>
+            <span><strong>Seta</strong>: pré-requisito</span>
           </div>
         </div>
       </div>
@@ -414,7 +420,7 @@
         </div>
 
         <div id="importPreviewContainer" style="display: none;" class="preview-summary-card">
-          <span style="font-weight: 700; color: #38bdf8;">Resumo da Matriz Detectada:</span>
+          <span class="preview-title">Resumo da Matriz Detectada:</span>
           <div class="preview-summary-grid">
             <div class="preview-stat">
               <span style="font-size: 0.7rem; color: var(--text-dim);">Disciplinas</span>
