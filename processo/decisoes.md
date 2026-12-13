@@ -37,11 +37,33 @@ Registrar decisões relevantes, inclusive as tomadas em reunião presencial. Rec
 
 ## DEC-004 — Renomear o produto de MAPA para Gradia
 - **Data:** entre o Marco I (out/2026) e o Marco II (nov/2026)
-- **Problema / necessidade:** [preencher]
-- **Alternativas consideradas:** [preencher]
-- **Critérios e argumentos:** [preencher]
-- **Decisão e justificativa:** o produto apresentado como "MAPA – UFPB" no Marco I passou a se chamar "Gradia – UFPB" no Marco II, com nova identidade visual. [preencher justificativa]
-- **Participantes e contribuições:** [preencher]
+- **Problema / necessidade:** O nome inicial "MAPA – UFPB" era genérico e dificultava a identificação visual do produto.
+- **Alternativas consideradas:** (A) manter "MAPA – UFPB"; (B) adotar um nome próprio curto ligado à ideia de grade curricular e grafo.
+- **Critérios e argumentos:** Identidade visual própria, facilidade de memorização e alinhamento com o conceito de grade interativa.
+- **Decisão e justificativa:** B. O produto passou a se chamar "Gradia – UFPB" no Marco II, com nova identidade visual e logotipo.
+- **Participantes e contribuições:** Equipe completa
 - **Divergências / pendências:** —
 - **Impacto:** nome do repositório, identidade visual e documentos
-- **Issue / PR:** [link]
+- **Issue / PR:** —
+
+## DEC-005 — Escopo do RNF-002 focado em validação de e-mail institucional
+- **Data:** Marco Final (dez/2026)
+- **Problema / necessidade:** Divergência entre os slides e o documento do Marco II sobre o foco do RNF-002 (e-mail institucional vs. hashing de senhas — INC-001).
+- **Alternativas consideradas:** (A) dividir em dois RNF separados; (B) manter o RNF-002 focado na restrição de domínio institucional da UFPB e tratar criptografia de credenciais como boa prática padrão de implementação.
+- **Critérios e argumentos:** Manter o catálogo enxuto e diretamente testável na validação do protótipo.
+- **Decisão e justificativa:** B. O RNF-002 permanece validando o acesso exclusivo via e-mail institucional da UFPB.
+- **Participantes e contribuições:** Equipe completa
+- **Divergências / pendências:** —
+- **Impacto:** RNF-002, UC-004, UC-006, 08-rastreabilidade.md
+- **Issue / PR:** —
+
+## DEC-006 — Funcionalidades exploratórias no protótipo (RDF Turtle e simulação de papéis)
+- **Data:** Marco Final (dez/2026)
+- **Problema / necessidade:** O protótipo funcional implementou recursos extras (exportação/importação em RDF Turtle, gestão de entidades e seletor rápido de simulação de papel) que não constavam no catálogo de RF (INC-004).
+- **Alternativas consideradas:** (A) remover essas funcionalidades do protótipo; (B) criar novos RF para todas elas; (C) mantê-las documentadas como recursos de apoio à validação e interoperabilidade técnica do protótipo.
+- **Critérios e argumentos:** A simulação de papel agiliza os testes de validação sem depender de backend, e o RDF Turtle demonstra potencial de interoperabilidade semântica das grades curriculares.
+- **Decisão e justificativa:** C. As funcionalidades permanecem no protótipo como recursos exploratórios/técnicos fora do escopo mínimo obrigatório dos RF do MVP.
+- **Participantes e contribuições:** Equipe completa
+- **Divergências / pendências:** —
+- **Impacto:** prototipo/, 06-interfaces.md, 08-rastreabilidade.md
+- **Issue / PR:** —
