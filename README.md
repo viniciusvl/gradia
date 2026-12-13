@@ -34,11 +34,29 @@ O protótipo navegável está em [`prototipo/`](prototipo/). Veja como rodar em 
 
 ```
 .
-├── docs/                 # SRS: capítulos 01 a 08
+├── docs/                 # SRS: capítulos 01 a 09
 │   ├── requisitos/       # fichas RF-xxx e RNF-xxx (+ modelos)
-│   ├── casos-de-uso/     # fichas UC-xxx
+│   ├── casos-de-uso/     # fichas UC-001 a UC-006
 │   └── evidencias/       # prints do protótipo e diagramas
 ├── processo/             # decisões, revisões, mudanças, responsabilidades
 ├── prototipo/            # protótipo navegável (HTML/CSS/JS)
 └── .github/              # modelos de issue e pull request
 ```
+
+## Acordos
+- Canal principal de comunicação: grupo de WhatsApp da equipe
+- Frequência de alinhamento: reuniões semanais síncronas e alinhamentos assíncronos antes de cada marco
+- Prazo usual para responder a pedidos de revisão: até 24 horas antes do fechamento de cada entrega
+- Como comunicar impedimentos: aviso imediato no grupo do WhatsApp da equipe para redistribuição de tarefas
+- Como resolver divergências: discussão técnica baseada nas evidências dos PPCs/usuários e decisão por consenso da equipe (registrada em `processo/decisoes.md`)
+
+## Colaboradores
+
+| Integrante | GitHub |
+|---|---|
+| Arthur Ricartte | [@ArthurRicartte](https://github.com/ArthurRicartte) |
+| Felipe Coelho | @[handle] |
+| João Matheus da Silva | @[handle] |
+| João Veloso | @[handle] |
+| Mikael Menezes | @[handle] |
+| Vinícius Victor | [@viniciusvl](https://github.com/viniciusvl) |
