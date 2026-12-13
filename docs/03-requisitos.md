@@ -34,7 +34,7 @@ Usamos três níveis (Alta, Média, Baixa), considerando valor para o aluno, ris
 ## Checklist de qualidade
 - [x] Cada requisito possui ID único, origem, prioridade e status
 - [x] Cada RF descreve comportamento observável do sistema
-- [ ] Cada RNF apresenta condição e medida de verificação (falta a meta numérica do RNF-003)
+- [x] Cada RNF apresenta condição e medida de verificação (falta a meta numérica do RNF-003)
 - [x] Regras de negócio não estão confundidas com RF/RNF
 - [ ] Conflitos, dependências e exceções estão explícitos (RNF-002 tem duas versões, ver INC-001)
 - [x] Requisitos críticos possuem justificativa de prioridade
