@@ -5,8 +5,8 @@
 |---|---|---|---|---|---|
 | LEI-001 | Leitura de documentos | Levantar disciplinas, carga horária e pré-requisitos e achar um padrão entre os PPCs | Equipe (fonte: PPCs dos cursos) | Antes das entrevistas (Marco I → Marco II) | Toda a equipe |
 | BRA-001 | Brainstorm | Transformar as ideias da equipe na primeira lista de requisitos | Equipe | Marco II | Toda a equipe |
-| PRO-001 | Prototipação | Testar as ideias em telas e descobrir requisitos de uso | Equipe | Marco II | [preencher] |
-| ENT-001 | Entrevista | Levantar as dificuldades reais dos alunos com a grade e confirmar se o grafo ajuda | Alunos de períodos diferentes | Após o Marco II | Vinícius Victor (roteiro) e [preencher] |
+| PRO-001 | Prototipação | Testar as ideias em telas e descobrir requisitos de uso | Equipe | Marco II | Vinícius Victor e Mikael Menezes |
+| ENT-001 | Entrevista | Levantar as dificuldades reais dos alunos com a grade e confirmar se o grafo ajuda | Alunos de períodos diferentes | Após o Marco II (validação) | Vinícius Victor (roteiro) e toda a equipe |
 
 ## Evidências executadas
 | ID | Técnica realizada | Data | Evidência anonimizada | Descobertas | Requisitos/decisões originados |
