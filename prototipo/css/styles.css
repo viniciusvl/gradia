@@ -837,6 +837,13 @@ div.vis-network .vis-edit-mode .vis-button.vis-edit:hover {
   font-size: 0.8rem;
 }
 
+.modal-body .sigaa-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+}
+
 .modal-footer {
   padding: 12px 18px;
   border-top: 1px solid var(--border-color);

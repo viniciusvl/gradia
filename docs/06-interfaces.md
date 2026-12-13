@@ -5,7 +5,7 @@ Protótipo navegável em HTML, CSS e JavaScript, com dados fictícios: [`prototi
 | Tela/fluxo | Objetivo | Requisitos atendidos | Link/arquivo | Estado da validação |
 |---|---|---|---|---|
 | UI-001 | Visão do aluno: ver o grafo do curso, marcar disciplinas e ver o progresso | RF-001, RF-002, RF-003 | [proto-aluno.png](evidencias/proto-aluno.png) | Pendente (VAL-001) |
-| UI-002 | Login simulado de gestores | RF-005 | [proto-login.png](evidencias/proto-login.png) | Pendente (VAL-002) |
+| UI-002 | Acesso de gestores: botão "Entrar com SIGAA" (simulado) | RF-005 | [proto-login.png](evidencias/proto-login.png) | Pendente (VAL-002) |
 | UI-003 | Editor da grade: adicionar disciplinas e ligar pré-requisitos | RF-006, RF-007 | [proto-editor.png](evidencias/proto-editor.png) | Pendente (VAL-002) |
 
 <p align="center">

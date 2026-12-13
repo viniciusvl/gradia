@@ -18,6 +18,6 @@ Depois abra http://localhost:8000. É preciso internet, porque a biblioteca do g
 
 - **Visão do aluno:** clicar nas disciplinas para marcar como concluídas e ver o progresso (RF01, RF02, RF03).
 - **Painel do gestor:** trocar o papel no topo para coordenador ou administrador e editar a grade (RF06, RF07).
-- **Login simulado** (RF05).
+- **Login de gestores** (RF05): botão "Entrar com SIGAA" (simulado, sem senha) e escolha do perfil para testar cada papel.
 
 Telas, lacunas e relação com os requisitos: [docs/06-interfaces.md](../docs/06-interfaces.md).

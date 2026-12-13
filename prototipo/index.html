@@ -276,26 +276,18 @@
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-card" style="max-width: 440px;">
       <div class="modal-header">
-        <h3>🔐 Autenticação Institucional (Mock)</h3>
+        <h3>🔐 Acesso de gestores</h3>
         <button class="modal-close-btn" data-close="loginModal">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="color: var(--text-muted); font-size: 0.8rem;">
-          Ambiente de simulação de login de docentes, gestores acadêmicos e administradores.
+        <p class="modal-hint">
+          Docentes, coordenadores e administradores entram com a conta institucional da UFPB.
         </p>
 
-        <div class="form-group">
-          <label>Matrícula / E-mail Institucional</label>
-          <input type="text" id="loginInputUser" value="admin@ufpb.br" placeholder="matricula@ufpb.br">
-        </div>
+        <button class="ctrl-btn btn-primary sigaa-btn" id="btnConfirmLogin">🎓 Entrar com SIGAA</button>
 
         <div class="form-group">
-          <label>Senha de Acesso</label>
-          <input type="password" id="loginInputPass" value="••••••••" placeholder="Sua senha">
-        </div>
-
-        <div class="form-group">
-          <label>Entrar simulando como:</label>
+          <label>Perfil de acesso (simulação):</label>
           <select id="loginSelectRole">
             <option value="aluno">🎓 Aluno (Ciência da Computação)</option>
             <option value="admin">⚙️ 1. Administrador do Sistema (Global)</option>
@@ -307,7 +299,6 @@
       </div>
       <div class="modal-footer">
         <button class="ctrl-btn" data-close="loginModal">Cancelar</button>
-        <button class="ctrl-btn btn-primary" id="btnConfirmLogin">Entrar no Sistema</button>
       </div>
     </div>
   </div>
