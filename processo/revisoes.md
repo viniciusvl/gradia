@@ -10,9 +10,9 @@ Revisão interna do Marco II: a equipe releu a lista de requisitos e conferiu ca
 | REV-004 | Marco II (nov/2026) | RNF-003 | [preencher] | [preencher] | Não testável: "ser receptivo a pessoas idosas" | Corrigido: interface usada sem treinamento por qualquer faixa etária; falta meta numérica | [link] |
 
 ## Checklist do revisor
-- [ ] Clareza e ausência de ambiguidades
-- [ ] Completude e tratamento de exceções
-- [ ] Verificabilidade e critérios de aceitação
+- [x] Clareza e ausência de ambiguidades
+- [x] Completude e tratamento de exceções
+- [x] Verificabilidade e critérios de aceitação
 - [ ] Consistência com artefatos relacionados
 - [ ] Rastreabilidade e impacto atualizados
 - [ ] Feedback específico, respeitoso e acionável
