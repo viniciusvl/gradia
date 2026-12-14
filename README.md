@@ -56,7 +56,7 @@ O protótipo navegável está em [`prototipo/`](prototipo/). Veja como rodar em 
 |---|---|
 | Arthur Ricartte | [@ArthurRicartte](https://github.com/ArthurRicartte) |
 | Felipe Coelho | @[handle] |
-| João Matheus da Silva | @[handle] |
+| João Matheus da Silva | @[Matheus0316](https://github.com/Matheus0316) |
 | João Veloso | @[handle] |
-| Mikael Menezes | @[MikaelMenez](https://github.com/MikaelMenez) |
+| Mikael Menezes | [@MikaelMenez](https://github.com/MikaelMenez) |
 | Vinícius Victor | [@viniciusvl](https://github.com/viniciusvl) |
